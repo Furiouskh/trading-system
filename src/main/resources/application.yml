@@ -1,0 +1,69 @@
+server:
+  port: 8097
+
+spring:
+  application:
+    name: trade-system
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/trading}
+    username: ${SPRING_DATASOURCE_USERNAME:trader}
+    password: ${SPRING_DATASOURCE_PASSWORD:trader}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: trade-system
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.tradesystem.*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    listener:
+      ack-mode: record
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+app:
+  topics:
+    market-data: market-data
+    trading-signals: trading-signals
+    risk-checks: risk-checks
+    broker-orders: broker-orders
+    position-updates: position-updates
+    live-updates: live-updates
+  risk:
+    max-order-quantity: 500
+    max-notional: 100000
+    max-net-position: 2000
+  strategy:
+    buy-threshold-pct: 0.60
+    sell-threshold-pct: -0.60
+    default-order-quantity: 25
+  simulator:
+    enabled: true
+    symbols:
+      - AAPL
+      - MSFT
+      - NVDA
+      - TSLA
+
+logging:
+  level:
+    com.tradesystem: INFO
