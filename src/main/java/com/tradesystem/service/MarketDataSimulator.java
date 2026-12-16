@@ -31,8 +31,6 @@ public class MarketDataSimulator {
             return;
         }
 
-        return;
-
         for (String symbol : properties.getSimulator().getSymbols()) {
             BigDecimal previous = lastPrices.getOrDefault(symbol, basePrice(symbol));
             BigDecimal drift = BigDecimal.valueOf((random.nextDouble() - 0.5D) * 4D)
