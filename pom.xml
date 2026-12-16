@@ -66,6 +66,14 @@
         </dependency>
     </dependencies>
 
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Furiouskh Apache Maven Packages</name>
+            <url>https://maven.pkg.github.com/Furiouskh/trading-system</url>
+        </repository>
+    </distributionManagement>
+
     <build>
         <plugins>
             <plugin>
